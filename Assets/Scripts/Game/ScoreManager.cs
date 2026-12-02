@@ -1,23 +1,72 @@
+
 using UnityEngine;
+using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
-    public int Eggs { get; private set; }
-    public float Distance { get; private set; }
-    public int Score { get { return Mathf.FloorToInt(Distance / 10f) + Eggs * 10; } }
-    public int Best { get { return PlayerPrefs.GetInt("best", 0); } }
+    [Header("Gameplay UI")]
+    public TMP_Text scoreValue;
 
-    public void ResetScore() { Eggs = 0; Distance = 0f; }
-    public void AddEgg(int n) { Eggs += n; }
+    [Header("Game Over UI")]
+    public TMP_Text gameOverScoreValue;
+    public TMP_Text gameOverBestScoreValue;
+
+    public int Score { get; private set; }
+    public int Eggs { get; private set; }
+    public int Best { get; private set; }
+
+    void Start()
+    {
+        Best = PlayerPrefs.GetInt("BestScore", 0);
+        UpdateScore();
+    }
+
+    public void ResetScore()
+    {
+        Score = 0;
+        Eggs = 0;
+        UpdateScore();
+    }
+
+    public void AddEgg(int n = 1)
+    {
+        Eggs += n;
+        Score += n;
+        UpdateScore();
+    }
 
     public void SaveBest()
     {
-        if (Score > Best) PlayerPrefs.SetInt("best", Score);
+        if (Score > Best)
+        {
+            Best = Score;
+
+            PlayerPrefs.SetInt("BestScore", Best);
+            PlayerPrefs.Save();
+        }
+
+        UpdateGameOverUI();
     }
 
-    void Update()
+  void UpdateScore()
+{
+    if (scoreValue != null)
     {
-        if (GameManager.I == null || !GameManager.I.IsPlaying) return;
-        Distance += GameManager.I.Speed * Time.deltaTime;
+        scoreValue.text = Score.ToString();
     }
+}
+
+    public void UpdateGameOverUI()
+    {
+        if (gameOverScoreValue != null)
+        {
+            gameOverScoreValue.text = Score.ToString();
+        }
+
+        if (gameOverBestScoreValue != null)
+        {
+            gameOverBestScoreValue.text = Best.ToString();
+        }
+    }
+    
 }
