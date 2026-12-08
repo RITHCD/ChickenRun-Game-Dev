@@ -103,3 +103,6 @@ git pull origin main
 ```
 
 > Always open the project in Unity once before committing so `.meta` files are created, and commit them together with their files.
+
+[Chicken Run Gameplay][https://drive.google.com/file/d/1uqAL29BmaQTvY1AfkFnpD0Nrw3heFfZn/view?usp=sharing]
+
